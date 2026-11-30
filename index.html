@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brandontech</title>
-  <style>
+ <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -111,9 +111,35 @@
       background: #fff;
       padding: 8px;
     }
+   body.light-mode {
+  background: #f4f6fb;
+  color: #111827;
+} 
+   body.light-mode .bio,
+body.light-mode .section-title,
+body.light-mode .label {
+  color: #4b5563;
+}
+body.light-mode .primary-btn,
+body.light-mode .card,
+body.light-mode .social-btn,
+body.light-mode .qr-box,
+body.light-mode #themeToggle {
+  background: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+}
+body.light-mode .quick-btn {
+  background: rgba(17, 24, 39, 0.05);
+  color: #111827;
+}
+
   </style>
 </head>
 <body>
+<div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+  <button id="themeToggle" onclick="toggleTheme()" style="background:#141a2b; color:#f3f4f6; border:1px solid #26304d; border-radius:999px; padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer;">☀️ Light Mode</button>
+</div>
 
   <div class="header">
     <img class="avatar" src="IMG_7912.jpeg" alt="Brandontech">
@@ -194,6 +220,19 @@
   <div class="qr-box">
    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://my-brand-alpha-tan.vercel.app" alt="QR Code">
   </div>
+<script>
+  function applyTheme(isLight) {
+    document.body.classList.toggle("light-mode", isLight);
+    const btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+  }
+  function toggleTheme() {
+    const nextLight = !document.body.classList.contains("light-mode");
+    localStorage.setItem("brandTheme", nextLight ? "light" : "dark");
+    applyTheme(nextLight);
+  }
+  applyTheme(localStorage.getItem("brandTheme") === "light");
+</script>
 
 </body>
 </html>
